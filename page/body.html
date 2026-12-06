@@ -87,6 +87,13 @@
 </ul>
 <div class="key"><span class="kl">要点</span><ul><li><mark>你可能已经在用 harness 了。</mark>用 Claude Code、Codex CLI 这类工具让 AI 改代码、跑命令时，模型负责思考，工具本身就是 harness。</li></ul></div>
 <p>所以，问题不是「要不要用 harness」，而是「用哪一个 harness」。这正是本次评测要回答的问题。</p>
+<h3>为什么选开源 harness</h3>
+<p>既然 Claude Code 这类成品已经很好用，为什么还有人选开源 harness？主要有三个原因：<span class="src op">解读</span></p>
+<div class="ev">
+<div class="evc"><div class="evt">1. 嵌进自己的产品</div><p>这是最主要的原因。成品 harness 是一个完整的工具；开源 harness 可以拆开、改结构，放进自己的系统里。deepagents 就是为这个设计的：它是一个 Python 库，直接在程序里调用。</p></div>
+<div class="evc"><div class="evt">2. 完全掌控</div><p>想看清每一步，自己决定用哪些工具、走什么流程，不受厂商产品形态的限制。pi 核心很小、只有 4 个工具，适合这种需求。</p></div>
+<div class="evc"><div class="evt">3. 能换模型</div><p>Claude Code 官方只支持 Claude 系列模型；开源 harness 可以接其他模型，包括价格更低的模型。dsh 由 DeepSeek 开发，可以直接接 DeepSeek 的模型。</p></div>
+</div>
 </section>
 
 <section id="s3">
@@ -246,6 +253,13 @@
 <div class="evc"><div class="evt">deepagents：演示和示例代码</div><p>它是基于 LangChain 的 Python 库，可以直接嵌进自己的程序。很多团队本来就在用 LangChain。自带的「先列计划、再分给子 agent」流程，适合做多步任务的演示。</p></div>
 <div class="evc"><div class="evt">dsh：改进 harness 本身</div><p>所有部件都是插件，连主循环都能替换。适合做研究：一次只换一个部件，用同一套题比较分数和费用。这种设计的位置，见 <a href="../harness-spectrum/">Harness 光谱</a>。</p></div>
 </div>
+<h3>降本的边界</h3>
+<ul>
+<li><mark>模型不变、只换外壳：分数几乎一样，每次答题的费用差 20%–40%。</mark>例如在 Terminal-Bench 2.0 上，pi 每次 $0.138，另外两个是 $0.225 和 $0.246。</li>
+<li>这部分节省来自 token 用量更少，不管用哪个模型都存在。单次只差几毛钱，大批量运行时才明显。</li>
+<li>更大的成本差别来自模型本身：不同模型的价格常常相差好几倍。所以换外壳能省一部分，换模型能省更多，两者可以叠加。<span class="src op">解读</span></li>
+<li><b>换模型之前要先测。</b>这次只测了一个模型，不知道换成更便宜的模型后分数会不会下降。论文 [1] 还发现，换模型后，harness 之间的优劣可能会反转。</li>
+</ul>
 <h3>不适合的情况</h3>
 <ul>
 <li>不建议用它们替换已经在用的成熟 harness（例如 Claude Code）来做日常开发：这次评测没有证据表明它们做得更好。</li>
