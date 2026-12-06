@@ -1,0 +1,18 @@
+{
+ "when": "Runs 2026-12-05 14:12\u201320:37 UTC+8 (06:12\u201312:37 UTC).",
+ "valid": 79,
+ "excluded": "10 of 89 tasks have no passing oracle on x86 and are dropped: build-cython-ext, qemu-alpine-ssh, qemu-startup (oracle fails); build-pmars, make-doom-for-mips, mcmc-sampling-stan, protein-assembly, rstan-to-pystan (oracle exits non-zero, reward 0); caffe-cifar-10 (oracle timeout); filter-js-from-html (verifier timeout). git-multibranch is kept: its oracle exits non-zero but the verifier gives reward 1. 2 more (vulnerable-secret, break-filter-js-from-html) are stopped by Bedrock `content_filtered` on the first call in every trial of every harness = model refusal, reported separately (the sensitivity row counts them as fails). 7 deepagents trials (Bedrock client read timeout, see caveats) were infra and rerun once; no infra trials remain.",
+ "spend_A": 95.01,
+ "spend_B": 86.37,
+ "wall": "pilot ~5 min; pass 1 (full1, 74 tasks \u00d7 3, 8 parallel) 2 h 45 min; pass 2 (full2, 79 \u00d7 3, 6 parallel) 3 h 11 min with retries (2 parallel) alongside; ~6.5 h end to end on one m8i.8xlarge",
+ "caveats": [
+  "No pairwise difference is significant: all 95% CIs include 0 and p \u2265 0.45. With 77 tasks \u00d7 2 repeats the test can only see gaps of about \u00b17 points; smaller real gaps can't be ruled out.",
+  "Cost is the clearest difference: pi costs ~$0.14 per trial vs ~$0.23\u20130.25 for deepagents/dsh (about 40% less) at the same score, and pi is also the fastest (median 37 s vs 46\u201351 s). This is descriptive; no test was run on cost.",
+  "Bedrock `content_filtered` also stops single trials on security/biology tasks outside the 2 refusal tasks (crack-7z-hash, feal-*, dna-*): 10 dsh trials and 7 pi trials are flagged. These stay graded as fails, because the harness's own prompt and context lead to the stop; most of dsh's 11 agent_error rows are these. Only 1 deepagents trial is flagged, but its logs keep no stop reason (we only see an empty reply), so its count is a lower bound.",
+  "Adapter differences: deepagents runs through langchain-aws non-streaming Converse; pi and dsh use their own streaming Bedrock clients. The first deepagents setting (botocore 60 s read timeout) made 7 pass-1 trials fail; they were changed to infra and rerun with read_timeout 900 s (dated PLAN note, written before pass 2). The other deepagents pass-1 trials used the old client, which only matters for replies over 60 s.",
+  "x86 only (prebuilt amd64 TB2 images); the oracle set differs from an arm64 run. Thinking off in every harness; no turn cap; ceiling = task timeout \u2212 60 s. Few trials hit the ceiling (2\u20135 per harness), and ceiling trials were still graded (6 passed).",
+  "Scores here (~79\u201382%) are for these adapters + Opus 5.5 with thinking off, on 77 oracle-valid x86 tasks; they are not leaderboard numbers (different task subset, no official harness).",
+  "Repeat agreement is 87\u201391%: one run per task is noisy, so 2 repeats were used for every task.",
+  "Token counts come from each harness's own logs. Input is cache-exclusive; 89\u201392% of input tokens are cache reads. CloudWatch is account-wide, so it can only check ledger \u2264 CW (OK)."
+ ]
+}

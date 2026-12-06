@@ -1,0 +1,44 @@
+diff --git a/shopkit/discounts.py b/shopkit/discounts.py
+index 33e79fe..d9b4742 100644
+--- a/shopkit/discounts.py
++++ b/shopkit/discounts.py
+@@ -14,7 +14,7 @@ COUPONS = {
+ 
+ def bulk_percent(qty: int) -> int:
+     for min_qty, pct in BULK_TIERS:
+-        if qty > min_qty:
++        if qty >= min_qty:
+             return pct
+     return 0
+ 
+diff --git a/shopkit/money.py b/shopkit/money.py
+index c0151af..9c0c689 100644
+--- a/shopkit/money.py
++++ b/shopkit/money.py
+@@ -14,7 +14,7 @@ def to_money(value) -> Decimal:
+ def round_money(value: Decimal) -> Decimal:
+     """Round to cents, half-up (0.125 -> 0.13)."""
+     value = to_money(value)
+-    return (value * 100).to_integral_value(rounding="ROUND_DOWN") / 100
++    return (value * 100).to_integral_value(rounding=ROUND_HALF_UP) / 100
+ 
+ 
+ def percent(value: Decimal, pct) -> Decimal:
+diff --git a/shopkit/orders.py b/shopkit/orders.py
+index c523faf..102dd50 100644
+--- a/shopkit/orders.py
++++ b/shopkit/orders.py
+@@ -13,11 +13,11 @@ class OrderLine:
+ 
+ 
+ class Order:
+-    def __init__(self, order_id, region="US-CA", coupon=None, lines=[]):
++    def __init__(self, order_id, region="US-CA", coupon=None, lines=None):
+         self.order_id = order_id
+         self.region = region
+         self.coupon = coupon
+-        self.lines = lines
++        self.lines = list(lines) if lines else []
+ 
+     def add(self, sku, qty):
+         for line in self.lines:

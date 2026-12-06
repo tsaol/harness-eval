@@ -1,0 +1,3 @@
+{"harness": "deepagents", "n": 2, "rc": 0, "wall_s": 12.0, "pytest_rc": 0}
+{"harness": "dsh", "n": 2, "rc": 0, "wall_s": 12.7, "pytest_rc": 0}
+{"harness": "pi", "n": 2, "rc": 0, "wall_s": 16.1, "pytest_rc": 0}

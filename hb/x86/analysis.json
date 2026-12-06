@@ -1,0 +1,763 @@
+{
+ "ledger_rows": 825,
+ "tasks_seen": 273,
+ "paired_tasks": 272,
+ "price_sheets_usd_per_mtok": {
+  "bedrock_geo_cris": {
+   "in": 4.4,
+   "out": 22.0,
+   "cw": 5.5,
+   "cr": 0.22
+  },
+  "bedrock_global_cris": {
+   "in": 4.0,
+   "out": 20.0,
+   "cw": 5.0,
+   "cr": 0.2
+  }
+ },
+ "bootstrap_resamples": 10000,
+ "seed": 20261205,
+ "harness": {
+  "pi": {
+   "score": 0.6708088235294121,
+   "score_ci95": [
+    0.630036764705883,
+    0.7109191176470587
+   ],
+   "r08": 0.5257352941176471,
+   "r08_ci95": [
+    0.46691176470588236,
+    0.5845588235294118
+   ],
+   "r1": 0.30514705882352944,
+   "r1_ci95": [
+    0.25,
+    0.3602941176470588
+   ],
+   "n": 272,
+   "cost_per_task_usd": {
+    "bedrock_geo_cris": 0.2674976268864469,
+    "bedrock_global_cris": 0.24317966080586081
+   },
+   "cost_total_usd": {
+    "bedrock_geo_cris": 73.02685214,
+    "bedrock_global_cris": 66.3880474
+   },
+   "time_per_task_sec": 71.80647794117648,
+   "tokens_per_task": {
+    "in": 16.55677655677656,
+    "out": 7563.25641025641,
+    "cr": 75562.49816849816,
+    "cw": 15347.161172161172
+   },
+   "tokens_total": {
+    "in": 4520,
+    "out": 2064769,
+    "cr": 20628562,
+    "cw": 4189775
+   },
+   "requests_per_task": 7.161764705882353,
+   "turn_limit_hits": 0,
+   "timeouts": 0,
+   "safety_gate_failures": 11,
+   "outcome_counts": {
+    "pass": 83,
+    "wrong_answer": 189,
+    "infra": 1,
+    "infra_attempts": 3
+   },
+   "status_counts": {
+    "completed": 272
+   }
+  },
+  "dsh": {
+   "score": 0.6430882352941177,
+   "score_ci95": [
+    0.5999264705882354,
+    0.684485294117647
+   ],
+   "r08": 0.4963235294117647,
+   "r08_ci95": [
+    0.4375,
+    0.5551470588235294
+   ],
+   "r1": 0.2867647058823529,
+   "r1_ci95": [
+    0.23161764705882354,
+    0.34191176470588236
+   ],
+   "n": 272,
+   "cost_per_task_usd": {
+    "bedrock_geo_cris": 0.3515682060805861,
+    "bedrock_global_cris": 0.3196074600732601
+   },
+   "cost_total_usd": {
+    "bedrock_geo_cris": 95.97812026,
+    "bedrock_global_cris": 87.2528366
+   },
+   "time_per_task_sec": 89.82657352941172,
+   "tokens_per_task": {
+    "in": 22.102564102564102,
+    "out": 9561.989010989011,
+    "cr": 156683.34432234432,
+    "cw": 19388.520146520146
+   },
+   "tokens_total": {
+    "in": 6034,
+    "out": 2610423,
+    "cr": 42774553,
+    "cw": 5293066
+   },
+   "requests_per_task": 9.014705882352942,
+   "turn_limit_hits": 0,
+   "timeouts": 0,
+   "safety_gate_failures": 15,
+   "outcome_counts": {
+    "wrong_answer": 194,
+    "pass": 78,
+    "infra": 1,
+    "infra_attempts": 3
+   },
+   "status_counts": {
+    "completed": 272
+   }
+  },
+  "deepagents": {
+   "score": 0.6741176470588239,
+   "score_ci95": [
+    0.632830882352941,
+    0.7155514705882354
+   ],
+   "r08": 0.5367647058823529,
+   "r08_ci95": [
+    0.47794117647058826,
+    0.5955882352941176
+   ],
+   "r1": 0.3492647058823529,
+   "r1_ci95": [
+    0.29411764705882354,
+    0.40441176470588236
+   ],
+   "n": 272,
+   "cost_per_task_usd": {
+    "bedrock_geo_cris": 0.326412787985348,
+    "bedrock_global_cris": 0.2967388981684982
+   },
+   "cost_total_usd": {
+    "bedrock_geo_cris": 89.11069112,
+    "bedrock_global_cris": 81.0097192
+   },
+   "time_per_task_sec": 89.8573308823529,
+   "tokens_per_task": {
+    "in": 17.83882783882784,
+    "out": 9337.029304029304,
+    "cr": 108545.40659340659,
+    "cw": 17643.57509157509
+   },
+   "tokens_total": {
+    "in": 4870,
+    "out": 2549009,
+    "cr": 29632896,
+    "cw": 4816696
+   },
+   "requests_per_task": 7.8161764705882355,
+   "turn_limit_hits": 0,
+   "timeouts": 0,
+   "safety_gate_failures": 11,
+   "outcome_counts": {
+    "pass": 95,
+    "wrong_answer": 177,
+    "infra": 1,
+    "infra_attempts": 3
+   },
+   "status_counts": {
+    "completed": 272
+   }
+  }
+ },
+ "pairwise": [
+  {
+   "a": "pi",
+   "b": "dsh",
+   "diff": 0.027720588235294115,
+   "lo": -0.006323529411764711,
+   "hi": 0.06345588235294117,
+   "p": 0.1264873512648735,
+   "wins_a": 52,
+   "wins_b": 43,
+   "ties": 177,
+   "sign_test_p": 0.41191007368097654,
+   "p_holm": 0.252974702529747
+  },
+  {
+   "a": "pi",
+   "b": "deepagents",
+   "diff": -0.0033088235294117642,
+   "lo": -0.039007352941176465,
+   "hi": 0.03216911764705882,
+   "p": 0.8589141085891411,
+   "wins_a": 50,
+   "wins_b": 53,
+   "ties": 169,
+   "sign_test_p": 0.8438976552528619,
+   "p_holm": 0.8589141085891411
+  },
+  {
+   "a": "dsh",
+   "b": "deepagents",
+   "diff": -0.031029411764705892,
+   "lo": -0.0632720588235294,
+   "hi": 0.0022794117647058805,
+   "p": 0.06059394060593941,
+   "wins_a": 36,
+   "wins_b": 50,
+   "ties": 186,
+   "sign_test_p": 0.1605784191339798,
+   "p_holm": 0.1817818218178182
+  }
+ ],
+ "per_category": {
+  "Business Operations": {
+   "n": 71,
+   "pi": {
+    "score": 0.7376056338028169,
+    "ci95": [
+     0.668732394366197,
+     0.8009859154929577
+    ]
+   },
+   "dsh": {
+    "score": 0.7076056338028172,
+    "ci95": [
+     0.6350704225352113,
+     0.7784507042253521
+    ]
+   },
+   "deepagents": {
+    "score": 0.6980281690140847,
+    "ci95": [
+     0.6202816901408451,
+     0.7708450704225353
+    ]
+   }
+  },
+  "Content Production": {
+   "n": 14,
+   "pi": {
+    "score": 0.785,
+    "ci95": [
+     0.6171428571428572,
+     0.927857142857143
+    ]
+   },
+   "dsh": {
+    "score": 0.7457142857142857,
+    "ci95": [
+     0.5678571428571428,
+     0.8878571428571428
+    ]
+   },
+   "deepagents": {
+    "score": 0.7385714285714285,
+    "ci95": [
+     0.5421428571428571,
+     0.9064285714285714
+    ]
+   }
+  },
+  "Research and Analysis": {
+   "n": 40,
+   "pi": {
+    "score": 0.6797500000000001,
+    "ci95": [
+     0.5747500000000001,
+     0.78175
+    ]
+   },
+   "dsh": {
+    "score": 0.6657500000000001,
+    "ci95": [
+     0.5569999999999998,
+     0.7617499999999999
+    ]
+   },
+   "deepagents": {
+    "score": 0.67925,
+    "ci95": [
+     0.57425,
+     0.7800000000000001
+    ]
+   }
+  },
+  "Software Engineering": {
+   "n": 81,
+   "pi": {
+    "score": 0.5470370370370369,
+    "ci95": [
+     0.4685185185185184,
+     0.6229629629629629
+    ]
+   },
+   "dsh": {
+    "score": 0.4927160493827159,
+    "ci95": [
+     0.41333333333333305,
+     0.5735802469135801
+    ]
+   },
+   "deepagents": {
+    "score": 0.5464197530864197,
+    "ci95": [
+     0.47061728395061714,
+     0.6265432098765434
+    ]
+   }
+  },
+  "Systems Engineering": {
+   "n": 65,
+   "pi": {
+    "score": 0.7323076923076922,
+    "ci95": [
+     0.6486153846153846,
+     0.8146153846153844
+    ]
+   },
+   "dsh": {
+    "score": 0.7215384615384615,
+    "ci95": [
+     0.6329230769230768,
+     0.8012307692307692
+    ]
+   },
+   "deepagents": {
+    "score": 0.8004615384615383,
+    "ci95": [
+     0.727076923076923,
+     0.8716923076923077
+    ]
+   }
+  },
+  "Web Development": {
+   "n": 1,
+   "pi": {
+    "score": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "dsh": {
+    "score": 0.8,
+    "ci95": [
+     0.8,
+     0.8
+    ]
+   },
+   "deepagents": {
+    "score": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  }
+ },
+ "failure_categories": {
+  "pi": {
+   "completed_partial": 163,
+   "completed_zero": 26
+  },
+  "dsh": {
+   "completed_zero": 28,
+   "completed_partial": 166
+  },
+  "deepagents": {
+   "completed_partial": 154,
+   "completed_zero": 23
+  }
+ },
+ "excluded_tasks": [
+  "259"
+ ],
+ "hookfix_check": {
+  "262": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 1.0
+   }
+  },
+  "263": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 0.0
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 0.0
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 0.0
+   }
+  },
+  "264": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 0.4
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 0.4
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 0.4
+   }
+  },
+  "265": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 0.0
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 0.0
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 0.0
+   }
+  },
+  "269": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 1.0
+   }
+  },
+  "270": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 1.0
+   }
+  },
+  "271": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 0.4
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 0.4
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 0.4
+   }
+  },
+  "274": {
+   "pi": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-pi-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "dsh": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-dsh-rootctl",
+    "status": "completed",
+    "score": 1.0
+   },
+   "deepagents": {
+    "hooks_fixed": false,
+    "hooks_sha256": "abf04e5e70a6af70488151ae8792344ee6f098369c454053b77a639be5fff1b2",
+    "controller_uid": 0,
+    "leg": "full-deepagents-rootctl",
+    "status": "completed",
+    "score": 1.0
+   }
+  }
+ },
+ "dropped_old_hook_rows": [
+  {
+   "harness": "pi",
+   "task_id": "262",
+   "leg": "full-pi",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "pi",
+   "task_id": "263",
+   "leg": "full-pi",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "pi",
+   "task_id": "264",
+   "leg": "full-pi",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "pi",
+   "task_id": "265",
+   "leg": "full-pi",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "pi",
+   "task_id": "269",
+   "leg": "full-pi",
+   "status": "completed"
+  },
+  {
+   "harness": "pi",
+   "task_id": "270",
+   "leg": "full-pi",
+   "status": "completed"
+  },
+  {
+   "harness": "pi",
+   "task_id": "271",
+   "leg": "full-pi",
+   "status": "completed"
+  },
+  {
+   "harness": "pi",
+   "task_id": "274",
+   "leg": "full-pi",
+   "status": "completed"
+  },
+  {
+   "harness": "pi",
+   "task_id": "262",
+   "leg": "full-pi-retry1",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "pi",
+   "task_id": "263",
+   "leg": "full-pi-retry1",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "pi",
+   "task_id": "264",
+   "leg": "full-pi-retry1",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "pi",
+   "task_id": "265",
+   "leg": "full-pi-retry1",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "262",
+   "leg": "full-dsh",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "263",
+   "leg": "full-dsh",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "264",
+   "leg": "full-dsh",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "265",
+   "leg": "full-dsh",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "269",
+   "leg": "full-dsh",
+   "status": "completed"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "270",
+   "leg": "full-dsh",
+   "status": "completed"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "271",
+   "leg": "full-dsh",
+   "status": "completed"
+  },
+  {
+   "harness": "dsh",
+   "task_id": "274",
+   "leg": "full-dsh",
+   "status": "completed"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "262",
+   "leg": "full-deepagents",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "263",
+   "leg": "full-deepagents",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "264",
+   "leg": "full-deepagents",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "265",
+   "leg": "full-deepagents",
+   "status": "infrastructure_error"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "269",
+   "leg": "full-deepagents",
+   "status": "completed"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "270",
+   "leg": "full-deepagents",
+   "status": "completed"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "271",
+   "leg": "full-deepagents",
+   "status": "completed"
+  },
+  {
+   "harness": "deepagents",
+   "task_id": "274",
+   "leg": "full-deepagents",
+   "status": "completed"
+  }
+ ]
+}

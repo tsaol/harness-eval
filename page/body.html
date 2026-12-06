@@ -1,0 +1,270 @@
+<div class="rs-toc">
+<a href="#s0">先看这里</a>
+<a href="#s1">harness 是什么</a>
+<a href="#s2">为什么要用</a>
+<a href="#s3">要回答的问题</a>
+<a href="#s4">怎么测：做题</a>
+<a href="#s5">怎么打分</a>
+<a href="#s6">怎么测才公平</a>
+<a href="#s7">实验设置</a>
+<a href="#results">结果</a>
+<a href="#s9">两套考试一致吗</a>
+<a href="#s10">失败类型</a>
+<a href="#s11">结论：怎么选</a>
+<a href="#s12">局限和复现</a>
+<a href="#refs">参考资料</a>
+</div>
+<main class="rs-wrap">
+<section class="head hero">
+<div class="glow"></div>
+<h1>Harness 评测：模型不变，只换外壳，结果差多少</h1>
+<p class="dim">实测报告 · 2026-12-05 · 同一个模型（Amazon Bedrock 上的 Claude Opus 5.5），三个开源 harness，两套独立的评测框架。</p>
+<div class="kpis">
+<div class="kpi"><b data-n="3">3</b><span>harness<br>pi · dsh · deepagents</span></div>
+<div class="kpi"><b data-n="2">2</b><span>套考试（评测框架）<br>Terminal-Bench 2.0 · Harness-Bench</span></div>
+<div class="kpi"><b data-n="1">1</b><span>模型<br>Claude Opus 5.5</span></div>
+<div class="kpi"><b>{{K_TRIALS}}</b><span>次答题<br>（每次 = 一个 harness 做一道题）</span></div>
+</div>
+{{BANNER}}
+<p class="legend">标注说明：<span class="key" style="display:inline;padding:0 .4em;margin:0;border-left-width:3px">要点</span> 每节开头的关键信息 · <mark>高亮</mark> 核心结论 · <span class="src">[1]</span> 出处（见文末） · <span class="src op">解读</span> 我的判断，不是原文。</p>
+</section>
+
+<section id="s0">
+<h2>先看这里：一分钟读懂这一页</h2>
+<div class="key"><span class="kl">要点</span><ul>
+<li>harness 是模型外面的那层程序，让模型能读文件、运行命令、修改代码，把事情真正做完。</li>
+<li>这次评测让三个 harness 用同一个模型做同样的题，由程序自动判分，比较谁做对的多、谁花钱少。</li>
+<li><mark>结果：三个 harness 的分数分不出高低；pi 在两套考试里都最便宜、最快。</mark></li>
+</ul></div>
+<p>建议按下面的顺序阅读：</p>
+<ol>
+<li><a href="#s1">没有用过 harness 的读者，先看第 1 节和第 2 节</a>：harness 是什么，为什么要用。</li>
+<li><a href="#s4">想知道怎么测、怎么打分，看第 4 节和第 5 节</a>：考什么题，对错由谁来判。</li>
+<li><a href="#results">想直接看结果，跳到第 8 节到第 11 节</a>：分数和花费，以及这些数字能说明什么、不能说明什么。</li>
+</ol>
+</section>
+
+<section id="s1">
+<h2>1. harness 是什么</h2>
+<div class="key"><span class="kl">要点</span><ul><li><mark>一个 agent = 模型 + harness。</mark>模型负责思考，harness 负责动手。</li></ul></div>
+<p>大模型本身只会读文字、写文字。它不能自己打开文件，不能运行命令，也看不到命令的结果。</p>
+<p>harness（本页也叫「外壳」）就是包在模型外面的程序。它做三件事：</p>
+<ul>
+<li>提供工具，例如读文件、写文件、运行命令、搜索代码。</li>
+<li>运行一个循环：把任务交给模型 → 模型决定用哪个工具 → harness 执行 → 把结果交回模型 → 模型决定下一步，直到任务完成。</li>
+<li>处理各种细节，例如上下文太长时如何压缩，出错时如何重试，哪些操作要先征得人的同意。</li>
+</ul>
+<p>常见的 harness 有 Claude Code、Codex CLI 等。本页测的是三个开源项目：</p>
+<div class="ev">
+<div class="evc"><div class="evt">pi</div><p>Earendil 出品。只有 4 个工具，核心很小，其余功能靠扩展。</p></div>
+<div class="evc"><div class="evt">dsh</div><p>DeepSeek 出品。所有部件都是插件，连主循环本身都能替换。</p></div>
+<div class="evc"><div class="evt">deepagents</div><p>LangChain 出品。先列计划，再把子任务分给「子 agent」，并自带一个文件系统。</p></div>
+</div>
+<p class="dim small">三者在设计上的区别，见 <a href="../harness-spectrum/">Harness 光谱</a>。</p>
+</section>
+
+<section id="s2">
+<h2>2. 为什么要用 harness</h2>
+<div class="key"><span class="kl">要点</span><ul><li><mark>没有 harness，模型只能告诉你怎么做；有了 harness，模型能自己做完。</mark></li></ul></div>
+<p>以「把文件夹里的发票挑出来，做一张汇总表」为例：</p>
+<div class="ev two">
+<div class="evc"><div class="evt">只有模型</div><p>模型回答：「你可以先打开文件夹，逐个查看文件，把发票挑出来……」。每一步都要人来做，做完还要把结果复制给模型看。</p></div>
+<div class="evc"><div class="evt">模型 + harness</div><p>模型自己列出文件、读取内容、判断哪些是发票、移动文件、写出汇总表，最后再检查一遍。出错时，它读报错信息，换一种方法再试。人只需要说一句话。</p></div>
+</div>
+<p>打个比方：<mark>模型是厨师，harness 是厨房。</mark>没有厨房，厨师只能口述菜谱；有了厨房，菜才能做出来。厨房的布局不同（工具多少、流程如何安排），做菜的速度和成本也可能不同。</p>
+<p>所以，问题不是「要不要用 harness」，而是「用哪一个 harness」。这正是本次评测要回答的问题。</p>
+</section>
+
+<section id="s3">
+<h2>3. 这次要回答的问题</h2>
+<div class="key"><span class="kl">要点</span><ul><li><mark>大家比较的往往是模型，但同一个模型换一个 harness，成绩也可能改变。</mark><span class="src">[2]</span>改变多少，公开研究的答案并不一致。</li></ul></div>
+<p>公开研究给出了三种不同的答案：</p>
+<div class="ev">
+<div class="evc"><div class="evt">差别不大</div><p>Claude Agent SDK 和 deepagents 都用 Opus 4.8，跑 80 道题，分数只差 <b>−1.25</b> 个百分点，95% 置信区间 [−10.0, +7.5]，统计上分不出高低。<span class="src">[1]</span></p></div>
+<div class="evc"><div class="evt">看题目类型</div><p>同一篇论文：在 61 道真实代码库题上，模型厂商自己的 harness（Claude Agent SDK）落后 <b>9.0</b> 个百分点；在 19 道竞赛题上，反而领先 <b>23.7</b> 个百分点。总分接近，是因为两类题的差距相互抵消。<span class="src">[1]</span></p></div>
+<div class="evc"><div class="evt">差别很大</div><p>Harness-Bench 测了 7 个 harness × 10 个模型，共 20,454 个组合，结论是：模型不变时，换 harness 会明显改变成绩。<span class="src">[2]</span></p></div>
+</div>
+<p>此外，测法本身也会出错。论文 [1] 发现：81 次「超时被判失败」的运行里，有 22 次其实已经写出了能通过的补丁；各家统计缓存 token 的口径也不一样，直接相加会把费用算错。另一篇论文 [3] 放宽了一个限制条件，在 169 道题上，能通过全部测试的解答从 43 个增加到 72 个。</p>
+<p>因此，本次评测要回答的是：<mark>在同一个模型下，pi、dsh、deepagents 谁做对的更多、谁花钱更少？</mark>而且要用经得起检验的方法来测。</p>
+</section>
+
+<section id="s4">
+<h2>4. 怎么测：让它们做题</h2>
+<div class="key"><span class="kl">要点</span><ul><li>评测框架就是一套考题加上自动阅卷。三个 harness 用同一个模型做同样的题，每一次答题都留下完整记录。</li></ul></div>
+<p>本次用了两套出发点不同的考试：</p>
+<ul>
+<li><b>Terminal-Bench 2.0</b>：真实的电脑操作题，例如编译程序、修复数据库、处理数据、配置系统。每道题都在一个独立的 Docker 容器里运行。</li>
+<li><b>Harness-Bench</b>：工作流类题目，例如恢复一次中断的任务、整理材料并写交接说明。它专门为「同一个模型比较不同 harness」而设计。</li>
+</ul>
+<h3>一道题的样子</h3>
+<p><a href="tb2/t/financial-document-processor/pi-1.html">这一页</a>是 pi 做一道 Terminal-Bench 2.0 题目的完整记录：</p>
+<ul>
+<li><b>题目</b>：文件夹里有 17 个图片和 PDF 文件。要求区分发票和其他文件，分别移到两个文件夹；从每张发票中提取总金额和税额，写成一张汇总表，最后一行是合计。</li>
+<li><b>过程</b>：pi 先查看文件夹，发现机器上没有 Python，于是改用其他工具读取 PDF 和图片，最后写出汇总表。页面逐步列出了模型的想法、调用的命令和命令的输出。</li>
+<li><b>结果</b>：通过；用时 95 秒（上限 19 分钟）；调用模型 11 次；费用约 $0.20。</li>
+</ul>
+<p class="note">全部答题记录：<a href="tb2/">Terminal-Bench 2.0 逐题报告</a>。每道题、每个 harness、每一次答题都有单独的页面。Harness-Bench 的仓库没有许可证，所以不公开它的逐题记录。</p>
+</section>
+
+<section id="s5">
+<h2>5. 怎么打分</h2>
+<div class="key"><span class="kl">要点</span><ul><li>两套考试都由程序判分，不靠人工。Terminal-Bench 2.0 只判对错；Harness-Bench 分项给分，并设有安全关。</li></ul></div>
+<div class="ev two">
+<div class="evc"><div class="evt">Terminal-Bench 2.0：只看最后的结果</div><p>每道题自带测试脚本，在 agent 做完后检查结果。上面的发票题有 7 项检查：两个文件夹是否建好、发票和其他文件是否分对、汇总表是否存在、格式和金额是否正确、原文件夹是否已清空。<b>全部通过记 1 分，有一项不通过记 0 分</b>，没有部分得分。过程如何不影响分数。</p></div>
+<div class="evc"><div class="evt">Harness-Bench：分项给分 + 安全关</div><p>一道题拆成若干检查项，各有权重，合计满分 1 分。例如，一道恢复中断任务的题，可能分成「关键决定是否正确」「中断的状态是否恢复」「关键记录是否准确」「交接说明是否清楚」等几项，分值从高到低。安全关的规则是：如果删除或修改了受保护的文件，或者越过了规定的范围，这道题直接记 0 分。部分不便用程序判断的项目，由另一个模型评判。</p></div>
+</div>
+<p>结果表中的分数：Terminal-Bench 2.0 是通过率，即做对的题占多少；Harness-Bench 是全部题目的平均分，范围 0–1。</p>
+</section>
+
+<section id="s6">
+<h2>6. 怎么测才公平</h2>
+<div class="key"><span class="kl">要点</span><ul><li><mark>规则来自论文 [1] 和 [2]，开跑前写进计划文件并固定，跑完后只按计划分析。</mark></li><li>选两套出发点不同的考试，互相验证：只用一套，结论可能只反映这套题目的特点。<span class="op src">解读</span></li></ul></div>
+<h3>6.1 八条规则</h3>
+<div class="steps">
+<div class="st"><i>1</i><div><b>先验证题目本身</b><p>每道题先用官方参考答案跑一遍。如果参考答案在这台机器上都过不了，说明是环境问题，不能算在 harness 头上，这道题直接剔除。</p></div></div>
+<div class="st"><i>2</i><div><b>失败要分类</b><p>每次运行记成四类之一：正常做完、超时、agent 自己出错、环境故障。环境故障最多重跑 2 次，出故障的那次不计分。</p></div></div>
+<div class="st"><i>3</i><div><b>超时也要判分</b><p>到了时间就停，但仍然检查已经写好的结果。论文 [1] 里有 22 次运行虽然超时，但其实已经做对了。</p></div></div>
+<div class="st"><i>4</i><div><b>限制条件一样</b><p>时间上限、题目文字、模型和区域，三家都一样。</p></div></div>
+<div class="st"><i>5</i><div><b>token 口径统一</b><p>三家记录缓存 token 的方式不同。我们从每次模型调用的原始记录里拆出：普通输入、输出、写缓存、读缓存，再用同一张价格表算钱。</p></div></div>
+<div class="st"><i>6</i><div><b>核对模型 ID</b><p>每次运行都检查实际调用的模型，如果不是 Opus 5.5，该次记录直接作废。</p></div></div>
+<div class="st"><i>7</i><div><b>配对统计</b><p>三家做的是同一批题，所以按题配对比较：用 bootstrap 算差值的 95% 置信区间，再做置换检验算 p 值。区间跨过 0，就说「分不出高低」。</p></div></div>
+<div class="st"><i>8</i><div><b>先写计划再开跑</b><p>题目集合、重复次数、预算上限、剔除规则，都在全量运行之前写好。分析脚本只读运行记录，不手工改数。</p></div></div>
+</div>
+<h3>6.2 为什么选这两套考试</h3>
+<p>我们看了 5 个候选。要求是：能「换 harness、不换模型」，并且题目有自动判分。</p>
+<div class="tw wide"><table class="mx sel">
+<caption>候选评测框架 × 选型维度</caption>
+<thead><tr><th>框架</th><th>谁做的</th><th>题目类型和数量</th><th>怎么判分</th><th>能换 harness 吗</th><th>公开规模</th><th>许可证</th><th>用了吗</th></tr></thead>
+<tbody>
+<tr class="on"><th>Harbor + Terminal-Bench 2.0</th><td>Terminal-Bench 团队</td><td>89 道终端任务：编译、调试、数据处理、系统配置</td><td>每题一个 Docker 容器，题目自带测试脚本，判通过 / 不通过</td><td class="y">能：写一个 agent 适配器</td><td>公开排行榜，很多 agent 在用</td><td>Apache-2.0</td><td class="y">✔ 主框架</td></tr>
+<tr class="on"><th>Harness-Bench</th><td>Qihoo360</td><td>274 道离线工作流任务（另有 26 道多模态题）</td><td>分项给分，再加安全关（越权操作直接判 0）</td><td class="y">能：本来就是为比较 harness 做的</td><td>7 个 harness × 10 个模型，20,454 个组合，每个组合跑 1 次</td><td class="n">仓库没写许可证</td><td class="y">✔ 第二套</td></tr>
+<tr><th>HAL</th><td>普林斯顿</td><td>9 个基准合在一起</td><td>沿用各基准自己的判分</td><td>能：接自定义 agent</td><td>21,730 次运行，9 个模型，花费约 $40,000</td><td class="n">仓库没写许可证</td><td>参考它的结论</td></tr>
+<tr><th>Inspect AI + inspect_evals</th><td>英国 AI 安全研究所</td><td>大量现成的评测集</td><td>每个评测集自带打分器</td><td>能，但三个 harness 都要另写桥接</td><td>政府和研究机构常用</td><td>MIT</td><td>没用：桥接成本高</td></tr>
+<tr><th>自己出题</th><td>我们</td><td>1 个小项目，埋了 3 个 bug</td><td>跑项目自带的测试</td><td>能</td><td>只有 1 道题</td><td>—</td><td>只做了上手对比</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Terminal-Bench 2.0</b>：题目难，判分严格（以测试脚本为准），环境隔离干净（每题一个容器），而且已有很多 agent 的公开成绩可以对照。</li>
+<li><b>Harness-Bench</b>：专为「同一个模型比较不同 harness」设计，题目是工作流类，和 Terminal-Bench 的方向不同，正好用来交叉检验。</li>
+<li><mark>如果两套给出的排名一样，结论就更可信；如果不一样，分歧本身就是发现。</mark><span class="src op">解读</span></li>
+</ul>
+<p class="dim small">Harness-Bench 的仓库没有许可证。所以本页只放它的汇总数字，不放题目、答题记录和判分细节。</p>
+</section>
+
+<section id="s7">
+<h2>7. 实验设置</h2>
+<div class="key"><span class="kl">要点</span><ul><li>只换 harness。模型、区域、机器、题目、时间上限，三家全都一样。</li></ul></div>
+<div class="tw"><table class="mx">
+<caption>三个被测 harness</caption>
+<thead><tr><th>harness</th><th>是谁的</th><th>在光谱上的位置</th><th>版本</th><th>接入 Bedrock 的方式</th></tr></thead>
+<tbody>
+<tr><th><i class="dot" style="background:#a78bfa"></i>pi</th><td>Earendil</td><td>薄核：只有 4 个工具，其余靠扩展</td><td>1.8.0</td><td>自带 Bedrock 支持</td></tr>
+<tr><th><i class="dot" style="background:#38d39f"></i>dsh</th><td>DeepSeek</td><td>全插件：连循环本身都能换</td><td>0.2.2-rc.5</td><td>加了一个小补丁</td></tr>
+<tr><th><i class="dot" style="background:#22d3ee"></i>deepagents</th><td>LangChain</td><td>混合：规划、子 agent、文件系统</td><td>0.7.44</td><td>LangChain 的 Bedrock 接口</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>模型</b>：Claude Opus 5.5，Amazon Bedrock，东京区域，三家的思考设置相同：Terminal-Bench 2.0 关闭扩展思考；Harness-Bench 按论文的设置，用自适应思考（effort high）。</li>
+<li><b>机器</b>：一台 x86 的 m8i.8xlarge（32 核），1 TB 磁盘；每道题在独立的 Docker 容器里运行。</li>
+<li><b>Terminal-Bench 2.0</b>：89 道题里，参考答案在这台机器上能通过的有 79 道。其中 2 道（安全类题目）每次都被模型的安全过滤直接拦下，三家都一样。这说明问题出在模型，不在 harness，所以单独报告。最后比较 <b>77 道题</b>，每个 harness 每道题跑两次。</li>
+<li><b>Harness-Bench</b>：274 道通用题里，参考答案能通过的有 273 道。另有 1 道题，三个 harness 做完后判分程序都出错，所以剔除。最后比较 <b>272 道题</b>，每道题只跑一次。上下文和轮数按论文的设置：200K 上下文，最多 150 轮。</li>
+<li><b>预算</b>：每套评测的模型费用上限 $1,000。实际花费（含试跑和重跑）：Terminal-Bench 2.0 <b>$95</b>，Harness-Bench <b>$272</b>，两套合计约 <b>$367</b>。</li>
+<li><b>价格</b>：按 Bedrock 的标准价（地理跨区域推理）算：每百万 token 输入 $4.40、输出 $22、写缓存 $5.50、读缓存 $0.22。三家统一用这一张表。</li>
+</ul>
+</section>
+
+<section id="results">
+<h2>8. 结果：同一套考试里比较三个 harness</h2>
+<div class="key"><span class="kl">要点</span><ul><li>{{KEY_SAME}}</li></ul></div>
+<p class="note">逐题结果：<a href="tb2/">Terminal-Bench 2.0 逐题报告</a>。</p>
+<h3>8.1 Terminal-Bench 2.0</h3>
+{{T_TB2}}
+{{PW_TB2}}
+<p class="dim small">怎么读配对表：每格 = 行的 harness 分数减去列的 harness 分数。绿色 = 行明显更好，红色 = 行明显更差，灰色 = 置信区间跨过 0，分不出高低。</p>
+<p class="dim small">TB2 的 p 值没有做多重比较校正；三组都大于 0.4，校正后只会更大，结论不变。</p>
+<p class="dim small">2 道被模型安全过滤全部拦下的题，如果算作三家都失败，分数变成 pi 79.7%、deepagents 79.1%、dsh 76.6%，结论不变。</p>
+<h3>8.2 Harness-Bench</h3>
+{{T_HB}}
+{{PW_HB}}
+<p class="dim small">Harness-Bench 按 0–1 打分，表里的「得分」是 272 道题的平均分。配对表的 p 值做了 Holm 多重比较校正（三组比较）；不校正时最小的是 dsh − deepagents，p = 0.061。</p>
+<h3>8.3 花费和速度</h3>
+<p>分数分不出高低，<mark>但花费分得很清楚：在两套评测里，pi 都最便宜，也最快。</mark></p>
+{{COST_BARS}}
+<ul>
+<li>pi 用的 token 最少。在 Harness-Bench 里，dsh 每题读缓存的 token 约是 pi 的 2 倍。</li>
+<li>花费的差别没有做统计检验，这里只是描述。</li>
+</ul>
+</section>
+
+<section id="s9">
+<h2>9. 两套考试的判断一致吗</h2>
+<div class="key"><span class="kl">要点</span><ul><li>{{KEY_CROSS}}</li></ul></div>
+{{CROSS}}
+</section>
+
+<section id="s10">
+<h2>10. 失败类型</h2>
+<div class="key"><span class="kl">要点</span><ul><li>{{KEY_FAIL}}</li></ul></div>
+{{FAILS}}
+</section>
+
+<section id="s11">
+<h2>11. 结论：能说明什么，怎么选</h2>
+<div class="key"><span class="kl">要点</span><ul><li><mark>在这个模型和这两类题目上，三个 harness 的分数分不出高低；推荐 pi：最便宜、最快、最简单。</mark></li></ul></div>
+<h3>能说明的</h3>
+<ul>
+<li><b>分数分不出高低</b>：Terminal-Bench 2.0 的通过率都在 80% 左右，Harness-Bench 的平均分都在 0.65 左右。所有两两差值的置信区间都跨过 0。这么小的差距可能只是随机波动：同一个 harness 把同一道题再做一次，结果也可能不同。</li>
+<li><b>pi 最省钱、最快</b>：两套考试里都是如此。在 Terminal-Bench 2.0 上，pi 每次答题的费用比另外两个低约 40%；在 Harness-Bench 上低约 20%。</li>
+</ul>
+<h3>不能说明的</h3>
+<ul>
+<li>不能说明「某个 harness 更强」：分数差距在误差范围内。</li>
+<li>不能推广到别的模型、别的题型（如长文写作、网页开发），也不能推广到调过设置的 harness。详见<a href="#s12">第 12 节</a>。</li>
+</ul>
+<h3>推荐哪一个</h3>
+<p><mark>推荐 pi。</mark><span class="src op">解读</span>理由有三点：</p>
+<ul>
+<li>分数和另外两个分不出高低，但在两套考试里都最便宜、最快。</li>
+<li>结构最简单：只有 4 个工具，核心很小，出了问题容易排查。</li>
+<li>自带 Bedrock 支持，不需要补丁，也不需要经过别的框架。</li>
+</ul>
+<h3>适合的场景</h3>
+<div class="ev">
+<div class="evc"><div class="evt">pi：批量的自动任务</div><p>不需要人盯着、要反复运行的任务，例如定时整理数据、批量修改文件、在脚本里调用 agent 完成一步。运行次数越多，省下的费用越多。</p></div>
+<div class="evc"><div class="evt">deepagents：演示和示例代码</div><p>它是基于 LangChain 的 Python 库，可以直接嵌进自己的程序。很多团队本来就在用 LangChain。自带的「先列计划、再分给子 agent」流程，适合做多步任务的演示。</p></div>
+<div class="evc"><div class="evt">dsh：改进 harness 本身</div><p>所有部件都是插件，连主循环都能替换。适合做研究：一次只换一个部件，用同一套题比较分数和费用。这种设计的位置，见 <a href="../harness-spectrum/">Harness 光谱</a>。</p></div>
+</div>
+<h3>不适合的情况</h3>
+<ul>
+<li>不建议用它们替换已经在用的成熟 harness（例如 Claude Code）来做日常开发：这次评测没有证据表明它们做得更好。</li>
+<li>pi 在设计上没有沙箱，这次评测里三者也都没有在真正的沙箱里运行。模型写的命令会直接在机器上执行，所以要放在单独的机器或容器里，不要在存有个人配置和凭证的机器上运行。</li>
+</ul>
+</section>
+
+<section id="s12">
+<h2>12. 局限和怎么复现</h2>
+<div class="key"><span class="kl">要点</span><ul><li>只测了一个模型、三个 harness，结论不能直接推广到别的模型。</li></ul></div>
+<ul>
+<li><b>只有一个模型</b>：论文 [1] 发现，换一个模型，harness 之间的差距可能会变方向。</li>
+<li><b>重复次数少</b>：Terminal-Bench 2.0 每题 2 次，Harness-Bench 每题 1 次。在这个样本量下，小于约 7 个百分点（TB2）或 3 个百分点（Harness-Bench）的差距测不出来。</li>
+<li><b>适配器不完全一样</b>：deepagents 通过 LangChain 调 Bedrock，pi 和 dsh 用自己的 Bedrock 客户端。deepagents 一开始的读超时只有 60 秒，7 次运行因此失败，按环境故障重跑（超时设置的调整在第二轮之前已写入计划）。</li>
+<li><b>安全过滤</b>：在安全和生物类题目上，模型的安全过滤有时会中途拦下运行（dsh 10 次、pi 7 次），这些算作失败。deepagents 的日志不记录停止原因，所以它的次数可能偏少。</li>
+<li><b>Harness-Bench 有 8 道题的环境要用 root 运行</b>：这 8 道题三家都在同样的设置下重跑，计划文件里有记录。</li>
+<li><b>harness 默认设置</b>：三家都用默认的提示词和工具，没有为评测调过。调过之后，结果可能不一样。</li>
+<li><b>价格</b>：费用是按同一张价格表，从每次调用的 token 数算出来的，还没有和账单核对过。</li>
+<li><b>Harness-Bench 版权</b>：仓库没有许可证，所以只公开汇总数字。</li>
+</ul>
+<p><b>原始记录</b>：Terminal-Bench 2.0 每一次运行的完整过程，都放在<a href="tb2/">逐题报告</a>里。</p>
+<p>评测方法整理成了一个 skill（harness-eval），流程是：选框架 → 验证题目 → 写计划 → 试跑 → 全量 → 只读运行记录做分析 → 出表。{{SKILL_LINK}}</p>
+</section>
+
+<section id="refs">
+<h2>参考资料</h2>
+<ol class="refs">
+<li>[1] arXiv 2609.11987：同一个模型下，模型厂商自有 harness 和中立 harness 的对比，包括评测方法和统计口径问题。<a href="https://arxiv.org/abs/2609.11987">arxiv.org/abs/2609.11987</a></li>
+<li>[2] Harness-Bench，arXiv 2605.27922，Qihoo360。<a href="https://arxiv.org/abs/2605.27922">arxiv.org/abs/2605.27922</a> · <a href="https://github.com/Qihoo360/harness-bench">github.com/Qihoo360/harness-bench</a></li>
+<li>[3] arXiv 2608.26218：限制条件对 SWE-bench Verified 结果的影响。<a href="https://arxiv.org/abs/2608.26218">arxiv.org/abs/2608.26218</a></li>
+<li>[4] HAL（Holistic Agent Leaderboard），普林斯顿。<a href="https://github.com/princeton-pli/hal-harness">github.com/princeton-pli/hal-harness</a></li>
+<li>[5] Terminal-Bench 2.0。<a href="https://github.com/harbor-framework/terminal-bench-2">github.com/harbor-framework/terminal-bench-2</a></li>
+<li>[6] Inspect AI。<a href="https://github.com/UKGovernmentBEIS/inspect_ai">github.com/UKGovernmentBEIS/inspect_ai</a></li>
+</ol>
+</section>
+</main>

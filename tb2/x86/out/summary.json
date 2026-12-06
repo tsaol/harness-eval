@@ -1,0 +1,92 @@
+{
+ "price_sheet": "A (primary, jp geographic CRIS): $4.40/M in, $22/M out, $5.50/M cache write (1.25x), $0.22/M cache read (0.05x); B (global CRIS, comparison): $4/$20/$5/$0.20",
+ "tasks": 77,
+ "harness": {
+  "pi": {
+   "score": 0.8181818181818182,
+   "ci95": [
+    0.7402597402597403,
+    0.8896103896103896
+   ],
+   "cost_per_task_usd": 0.1381551942857143,
+   "cost_per_task_usd_sheetB": 0.12559563116883118,
+   "time_per_task_s": 172.62337662337663,
+   "tokens_per_task": {
+    "input_incl_cache": 75697.97402597402,
+    "output": 3445.6103896103896
+   },
+   "counts": {
+    "pass": 126,
+    "wrong_answer": 28,
+    "ceiling": 2,
+    "agent_error": 0,
+    "ceiling_but_passing": 2,
+    "infra_excluded": 0
+   }
+  },
+  "dsh": {
+   "score": 0.7857142857142857,
+   "ci95": [
+    0.6948051948051948,
+    0.8701298701298701
+   ],
+   "cost_per_task_usd": 0.24621541,
+   "cost_per_task_usd_sheetB": 0.2238321909090909,
+   "time_per_task_s": 222.73376623376623,
+   "tokens_per_task": {
+    "input_incl_cache": 134038.7077922078,
+    "output": 7189.402597402597
+   },
+   "counts": {
+    "pass": 121,
+    "wrong_answer": 20,
+    "ceiling": 5,
+    "agent_error": 11,
+    "ceiling_but_passing": 3,
+    "infra_excluded": 0
+   }
+  },
+  "deepagents": {
+   "score": 0.8116883116883117,
+   "ci95": [
+    0.7272727272727273,
+    0.8896103896103896
+   ],
+   "cost_per_task_usd": 0.2245665057142857,
+   "cost_per_task_usd_sheetB": 0.20415136883116883,
+   "time_per_task_s": 293.7922077922078,
+   "tokens_per_task": {
+    "input_incl_cache": 124887.54545454546,
+    "output": 5556.948051948052
+   },
+   "counts": {
+    "pass": 125,
+    "wrong_answer": 22,
+    "ceiling": 4,
+    "agent_error": 6,
+    "ceiling_but_passing": 1,
+    "infra_excluded": 7
+   }
+  }
+ },
+ "pairs": {
+  "pi - dsh": {
+   "diff": 0.032467532467532464,
+   "lo": -0.032467532467532464,
+   "hi": 0.09740259740259741,
+   "p": 0.4471588134765625
+  },
+  "pi - deepagents": {
+   "diff": 0.006493506493506494,
+   "lo": -0.05194805194805195,
+   "hi": 0.06493506493506493,
+   "p": 1.0
+  },
+  "dsh - deepagents": {
+   "diff": -0.025974025974025976,
+   "lo": -0.09740259740259741,
+   "hi": 0.03896103896103896,
+   "p": 0.5895843505859375
+  }
+ }
+}

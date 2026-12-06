@@ -1,0 +1,25 @@
+{
+ "window_utc": [
+  "2026-12-05T06:12:00+00:00",
+  "2026-12-05T12:37:18.557305+00:00"
+ ],
+ "ledger": {
+  "in": 8164,
+  "out": 2514762,
+  "cr": 46784680,
+  "cw": 5337717
+ },
+ "cloudwatch_account_wide": {
+  "in": 3475403.0,
+  "out": 15875285.0,
+  "cr": 849714158.0,
+  "cw": 103540773.0
+ },
+ "ledger_over_cw": {
+  "in": 0.0023490800922943327,
+  "out": 0.15840736087572602,
+  "cr": 0.05505931560575456,
+  "cw": 0.05155183649247046
+ },
+ "note": "CW includes every caller of this inference profile in the account (this coordinating session, Harness-Bench, others); ratio <= 1 is consistent"
+}

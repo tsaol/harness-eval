@@ -1,0 +1,10 @@
+# Route dsh's model calls to Amazon Bedrock (Opus 5.5, Tokyo) through the pi-ai adapter.
+# No key: pi-ai uses the AWS SDK credential chain (AWS_PROFILE=lab from ../env.sh).
+- id: llm-pi-ai
+  config:
+    providers:
+      amazon-bedrock: {}
+- id: agent-default-model
+  config:
+    provider: amazon-bedrock
+    model: jp.anthropic.claude-opus-5-5

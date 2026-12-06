@@ -1,0 +1,285 @@
+[
+ {
+  "run": "deepagents-1",
+  "harness": "deepagents",
+  "passed": true,
+  "wall_s": 11.3,
+  "model_calls": 4,
+  "extra_calls": 0,
+  "tools": {
+   "execute": 3
+  },
+  "n_tools": 3,
+  "tokens": {
+   "in": 10,
+   "out": 1110,
+   "cw": 6352,
+   "cr": 24283
+  },
+  "total_in": 30645,
+  "cost": 0.0637,
+  "tests_before_edit": true,
+  "diff": "+4/-4",
+  "todo": false,
+  "files": [
+   "docs/design.md",
+   "shopkit/*.py",
+   "shopkit/discounts.py",
+   "shopkit/money.py",
+   "shopkit/orders.py",
+   "tests/conftest.py",
+   "tests/test_discounts.py",
+   "tests/test_money.py",
+   "tests/test_orders.py",
+   "tests/test_pricing.py"
+  ],
+  "tool_seq": [
+   [
+    "execute",
+    "{\"command\": \"cd /root 2>/dev/null; pwd; ls -R | grep -v pyc | head -50; python -m pytest -q 2>&1 | tail -30\"}"
+   ],
+   [
+    "execute",
+    "{\"command\": \"cd /home/user/tmp/harness-lab/bench/runs/deepagents-1/repo; cat shopkit/*.py; cat tests/conftest.py tests/test_pricing.py t"
+   ],
+   [
+    "execute",
+    "{\"command\": \"cd /home/user/tmp/harness-lab/bench/runs/deepagents-1/repo; python - <<'EOF'\\nimport re\\np='shopkit/money.py'; s=open(p).re"
+   ]
+  ]
+ },
+ {
+  "run": "deepagents-2",
+  "harness": "deepagents",
+  "passed": true,
+  "wall_s": 12.0,
+  "model_calls": 4,
+  "extra_calls": 0,
+  "tools": {
+   "execute": 3
+  },
+  "n_tools": 3,
+  "tokens": {
+   "in": 10,
+   "out": 1113,
+   "cw": 7538,
+   "cr": 25636
+  },
+  "total_in": 33184,
+  "cost": 0.0702,
+  "tests_before_edit": true,
+  "diff": "+4/-4",
+  "todo": false,
+  "files": [
+   "shopkit/*.py",
+   "shopkit/discounts.py",
+   "shopkit/money.py",
+   "shopkit/orders.py",
+   "tests/*.py"
+  ],
+  "tool_seq": [
+   [
+    "execute",
+    "{\"command\": \"cd /root 2>/dev/null; pwd; ls; python -m pytest -q 2>&1 | tail -40\"}"
+   ],
+   [
+    "execute",
+    "{\"command\": \"cd /home/user/tmp/harness-lab/bench/runs/deepagents-2/repo; ls shopkit docs; for f in shopkit/*.py; do echo \\\"=== $f\\\"; cat"
+   ],
+   [
+    "execute",
+    "{\"command\": \"cd /home/user/tmp/harness-lab/bench/runs/deepagents-2/repo; sed -i 's/if qty > min_qty:/if qty >= min_qty:/' shopkit/discou"
+   ]
+  ]
+ },
+ {
+  "run": "dsh-1",
+  "harness": "dsh",
+  "passed": true,
+  "wall_s": 11.9,
+  "model_calls": 4,
+  "extra_calls": 1,
+  "tools": {
+   "bash": 3
+  },
+  "n_tools": 3,
+  "tokens": {
+   "in": 10,
+   "out": 1069,
+   "cw": 14419,
+   "cr": 31786
+  },
+  "total_in": 46215,
+  "cost": 0.1062,
+  "tests_before_edit": true,
+  "diff": "+4/-4",
+  "todo": false,
+  "files": [
+   "shopkit/*.py",
+   "shopkit/discounts.py",
+   "shopkit/money.py",
+   "shopkit/orders.py",
+   "tests/conftest.py",
+   "tests/test_discounts.py",
+   "tests/test_money.py",
+   "tests/test_orders.py",
+   "tests/test_pricing.py"
+  ],
+  "tool_seq": [
+   [
+    "bash",
+    "{\"description\":\"Run tests and list files\",\"command\":\"git ls-files | head -50; python -m pytest -q 2>&1 | tail -30\"}"
+   ],
+   [
+    "bash",
+    "{\"command\":\"cat shopkit/*.py tests/conftest.py tests/test_pricing.py tests/test_discounts.py tests/test_money.py tests/test_orders.py\",\"desc"
+   ],
+   [
+    "bash",
+    "{\"command\":\"set -e\\npython - <<'EOF'\\nimport re\\np='shopkit/discounts.py'; s=open(p).read(); s=s.replace(\\\"if qty > min_qty:\\\",\\\"if qty >= m"
+   ]
+  ]
+ },
+ {
+  "run": "dsh-2",
+  "harness": "dsh",
+  "passed": true,
+  "wall_s": 12.7,
+  "model_calls": 4,
+  "extra_calls": 1,
+  "tools": {
+   "bash": 3
+  },
+  "n_tools": 3,
+  "tokens": {
+   "in": 10,
+   "out": 1156,
+   "cw": 6670,
+   "cr": 39990
+  },
+  "total_in": 46670,
+  "cost": 0.0725,
+  "tests_before_edit": true,
+  "diff": "+4/-4",
+  "todo": false,
+  "files": [
+   "docs/design.md",
+   "shopkit/*.py",
+   "tests/conftest.py",
+   "tests/test_discounts.py",
+   "tests/test_money.py",
+   "tests/test_orders.py",
+   "tests/test_pricing.py"
+  ],
+  "tool_seq": [
+   [
+    "bash",
+    "{\"description\":\"Run tests and list files\",\"command\":\"git ls-files 2>/dev/null | head -50; python -m pytest -q 2>&1 | tail -30\"}"
+   ],
+   [
+    "bash",
+    "{\"command\":\"cat shopkit/*.py tests/conftest.py tests/test_pricing.py tests/test_discounts.py tests/test_money.py tests/test_orders.py docs/d"
+   ],
+   [
+    "bash",
+    "{\"command\":\"cd shopkit && python - <<'EOF'\\nimport re\\np='discounts.py'; s=open(p).read(); s=s.replace(\\\"if qty > min_qty:\\\",\\\"if qty >= min"
+   ]
+  ]
+ },
+ {
+  "run": "pi-1",
+  "harness": "pi",
+  "passed": true,
+  "wall_s": 14.3,
+  "model_calls": 4,
+  "extra_calls": 0,
+  "tools": {
+   "bash": 3
+  },
+  "n_tools": 3,
+  "tokens": {
+   "in": 10,
+   "out": 1023,
+   "cw": 8906,
+   "cr": 14864
+  },
+  "total_in": 23780,
+  "cost": 0.071,
+  "tests_before_edit": true,
+  "diff": "+4/-4",
+  "todo": false,
+  "files": [
+   "docs/design.md",
+   "shopkit/*.py",
+   "shopkit/discounts.py",
+   "shopkit/money.py",
+   "shopkit/orders.py",
+   "tests/conftest.py",
+   "tests/test_discounts.py",
+   "tests/test_money.py",
+   "tests/test_pricing.py"
+  ],
+  "tool_seq": [
+   [
+    "bash",
+    "{\"command\": \"find . -type f -not -path './.git/*' | head -50; python -m pytest -q 2>&1 | tail -30\", \"timeout\": null}"
+   ],
+   [
+    "bash",
+    "{\"command\": \"cat shopkit/*.py docs/design.md tests/conftest.py tests/test_pricing.py tests/test_money.py tests/test_discounts.py\", \"timeout\""
+   ],
+   [
+    "bash",
+    "{\"command\": \"python - <<'EOF'\\nimport re\\np='shopkit/discounts.py'; s=open(p).read(); s=s.replace(\\\"if qty > min_qty\\\",\\\"if qty >= min_qty\\\""
+   ]
+  ]
+ },
+ {
+  "run": "pi-2",
+  "harness": "pi",
+  "passed": true,
+  "wall_s": 16.1,
+  "model_calls": 4,
+  "extra_calls": 0,
+  "tools": {
+   "bash": 3
+  },
+  "n_tools": 3,
+  "tokens": {
+   "in": 10,
+   "out": 1183,
+   "cw": 8473,
+   "cr": 13791
+  },
+  "total_in": 22274,
+  "cost": 0.0716,
+  "tests_before_edit": true,
+  "diff": "+4/-4",
+  "todo": false,
+  "files": [
+   "shopkit/*.py",
+   "shopkit/discounts.py",
+   "shopkit/money.py",
+   "shopkit/orders.py",
+   "tests/conftest.py",
+   "tests/test_discounts.py",
+   "tests/test_money.py",
+   "tests/test_orders.py",
+   "tests/test_pricing.py"
+  ],
+  "tool_seq": [
+   [
+    "bash",
+    "{\"command\": \"cd /home/user/tmp/harness-lab/bench/runs/pi-2/repo; git status 2>/dev/null | head; find . -name \\\"*.py\\\" -not -path \\\"./.gi"
+   ],
+   [
+    "bash",
+    "{\"command\": \"cd /home/user/tmp/harness-lab/bench/runs/pi-2/repo; cat shopkit/*.py; cat tests/conftest.py tests/test_pricing.py tests/tes"
+   ],
+   [
+    "bash",
+    "{\"command\": \"cd /home/user/tmp/harness-lab/bench/runs/pi-2/repo; python - <<'E'\\nimport re\\np='shopkit/money.py';s=open(p).read()\\ns=s.r"
+   ]
+  ]
+ }
+]
