@@ -262,7 +262,7 @@ def jl(p):
 
 
 GEN = datetime.datetime.now(TZ).strftime('%Y-%m-%d %H:%M (UTC+8)')
-SUMLINE = '<p class="small">这里只放评测工具自己写的原始数字，没有做配对和统计。<b>结论见主页<a href="{pre}#results">第 8–11 节</a></b>。</p>'
+SUMLINE = '<p class="small">这里只放评测工具自己写的原始数字，没有做配对和统计。<b>结论见主页<a href="{pre}#results">「结果」和「结论」两节</a></b>。</p>'
 
 # ================================================================ TB2
 NO_ORACLE = [  # from tb2/x86/RESULTS.md (oracle validation on the x86 box)
